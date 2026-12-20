@@ -30,3 +30,14 @@ The local test passed each string through the app’s SRT parser and import prep
 [Explore the timing example](https://parishkhan.github.io/caption-timing-lab/) · [Product subtitle workflow](https://karaokecaptions.com/video-to-srt/)
 
 You may reuse the sample dialogue and fixture files in your own tests.
+
+## Further reading
+
+- [How to check subtitle encoding before editing](https://parishkhan.github.io/caption-timing-lab/encoding.html)
+- [Why does a Japanese SRT line highlight all at once?](https://parishkhan.github.io/caption-timing-lab/language.html)
+- [How can you tell whether a caption tool uploads audio?](https://parishkhan.github.io/caption-timing-lab/local-processing.html)
+- [What happens when two subtitle cues overlap?](https://parishkhan.github.io/caption-timing-lab/overlap.html)
+- [Will an SRT import preserve italics and line breaks?](https://parishkhan.github.io/caption-timing-lab/style-loss.html)
+- [Why did the last subtitle disappear after a trim?](https://parishkhan.github.io/caption-timing-lab/trim.html)
+- [Which free caption exports have no watermark?](https://parishkhan.github.io/caption-timing-lab/watermark.html)
+- [Python utility for comparing SRT and WebVTT exports](https://gist.github.com/ParishKhan/f9ffe0ef4fa2bc7f3e23beb80377e596)
