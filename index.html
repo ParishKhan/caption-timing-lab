@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How SRT cue timing changes word highlights | Karaoke Captions</title>
+<meta name="description" content="Scrub through two visual timelines to see why an SRT subtitle can match a sentence but miss the timing of individual words. Includes a real export sample.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ed;color:#152e36;font:17px/1.6 system-ui}main{max-width:780px;margin:auto;padding:6vw 22px}header{font-size:13px;font-weight:700;letter-spacing:.11em;color:#21695e}h1,h2{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(35px,5vw,56px)}a{color:#126657;text-underline-offset:3px}section{border-radius:20px;padding:clamp(16px,4vw,32px);background:#102d38;color:white;margin:30px 0}small{color:#c3dfdd}.track{height:46px;border-radius:7px;background:#23454f;position:relative;margin:6px 0 18px;overflow:hidden}.track span{position:absolute;text-align:center;line-height:46px;font-weight:bold;font-size:14px;top:0;color:#122832;background:#a9d9cc}.track span:nth-child(2){background:#f2c595;border-left:2px solid #123}.track i{position:absolute;width:3px;background:#fff;top:0;bottom:0;box-shadow:0 0 4px #000}input{width:100%;accent-color:#98e6d5}button{font:inherit;font-size:14px;background:#244853;color:#fff;border:1px solid #69969c;border-radius:18px;margin:5px 3px 0 0;padding:5px 13px;cursor:pointer}output{font-variant-numeric:tabular-nums;color:#a2f2dc}footer{border-top:1px solid #bac6c2;padding-top:18px;font-size:14px}pre{background:white;overflow:auto;padding:15px;border-radius:10px}
+</style>
+<main><header>PARISH KHAN &nbsp; / &nbsp; CAPTION TIMING LAB</header>
+<h1>Where did the pause between two words go?</h1>
+<p>Say “Keep”, wait a second, then say “left.” A subtitle cue can hold the whole sentence on screen without recording that pause. Here’s what happens when <a href="https://karaokecaptions.com/word-by-word-captions/">Karaoke Captions</a> starts with a plain SRT instead of the original word times.</p>
+<section><small>Original word intervals</small>
+<div class="track"><span style="width:14%">Keep</span><span style="left:60%;width:40%">left.</span><i></i></div>
+<small>Estimated intervals after SRT import</small>
+<div class="track"><span style="width:50%">Keep</span><span style="left:50%;width:50%">left.</span><i></i></div>
+<label for="clock">Playhead &nbsp; <output id="now">1.000 s</output></label>
+<input type="range" min="400" max="2900" value="1000" id="clock" step="10">
+<div id="note" aria-live="polite"></div>
+<button data-t="550">First word</button><button data-t="1000">Pause</button><button data-t="1750">Early highlight</button><button data-t="2350">Last word</button>
+</section>
+<h2>What the file actually contains</h2>
+<pre>1
+00:00:00,400 --&gt; 00:00:02,900
+Keep left.</pre>
+<p>The original word intervals were 0.40–0.75 and 1.90–2.90 seconds. The app’s SRT export retains one 2.5-second phrase. On import the initial estimate gives each of its two words 1.25 seconds. “Left” begins at 1.65 seconds, a quarter second early. This is a consequence of missing information, even when every letter is correct.</p>
+<h2>What to keep for the next edit</h2>
+<p>For a reusable animation, keep the editable project or original word timestamps. To show a fixed visual highlight, export a captioned MP4. To let a viewer toggle text, keep a separate subtitle track with a clean video. Check the timing against speech after importing an SRT.</p>
+<p><a href="phrase.srt" download>Download the SRT</a> · <a href="phrase.vtt" download>WebVTT</a> · <a href="phrase.json">Original timing data</a> · <a href="https://github.com/ParishKhan/caption-timing-lab">All eight test cases</a></p>
+<footer>I build <a href="https://karaokecaptions.com/">Karaoke Captions</a>. This illustration uses a fictional sentence and the app’s subtitle logic as tested on December 20, 2026. Bars show timing intervals, not the editor’s rendered animation. No speech recognition was measured.</footer></main>
+<script>
+const clock=document.querySelector('#clock');
+function draw(){const t=Number(clock.value);document.querySelector('#now').textContent=(t/1000).toFixed(3)+' s';document.querySelectorAll('i').forEach(i=>i.style.left=(t-400)/25+'%');document.querySelector('#note').textContent=t===2900?'The cue has ended.':t<750?'Both timelines mark “Keep”.':t<1650?'Original: silence. Estimate: “Keep”.':t<1900?'Original: silence. Estimate: “left.”':'Both timelines mark “left.”'}
+clock.oninput=draw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{clock.value=b.dataset.t;draw()});draw()
+</script></html>
