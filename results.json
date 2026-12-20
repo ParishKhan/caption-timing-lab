@@ -1,0 +1,250 @@
+{
+  "word-spacing": {
+    "input": "1\n00:00:01,000 --> 00:00:03,000\nGo across the bridge.",
+    "cues": [
+      {
+        "startMs": 1000,
+        "endMs": 3000,
+        "text": "Go across the bridge."
+      }
+    ],
+    "words": [
+      {
+        "text": "Go",
+        "start": 1,
+        "end": 1.5
+      },
+      {
+        "text": "across",
+        "start": 1.5,
+        "end": 2
+      },
+      {
+        "text": "the",
+        "start": 2,
+        "end": 2.5
+      },
+      {
+        "text": "bridge.",
+        "start": 2.5,
+        "end": 3
+      }
+    ],
+    "warnings": []
+  },
+  "overlap": {
+    "input": "1\n00:00:00,500 --> 00:00:02,500\nRed line.\n\n2\n00:00:02,000 --> 00:00:03,500\nBlue line.",
+    "cues": [
+      {
+        "startMs": 500,
+        "endMs": 2000,
+        "text": "Red line."
+      },
+      {
+        "startMs": 2000,
+        "endMs": 3500,
+        "text": "Blue line."
+      }
+    ],
+    "words": [
+      {
+        "text": "Red",
+        "start": 0.5,
+        "end": 1.25
+      },
+      {
+        "text": "line.",
+        "start": 1.25,
+        "end": 2
+      },
+      {
+        "text": "Blue",
+        "start": 2,
+        "end": 2.75
+      },
+      {
+        "text": "line.",
+        "start": 2.75,
+        "end": 3.5
+      }
+    ],
+    "warnings": [
+      "1 overlapping caption will be shortened or combined so only one caption appears at a time."
+    ]
+  },
+  "same-start": {
+    "input": "1\n00:00:00,250 --> 00:00:01,500\nA: Wait.\n\n2\n00:00:00,250 --> 00:00:02,000\nB: Why?",
+    "cues": [
+      {
+        "startMs": 250,
+        "endMs": 2000,
+        "text": "A: Wait. B: Why?"
+      }
+    ],
+    "words": [
+      {
+        "text": "A:",
+        "start": 0.25,
+        "end": 0.6875
+      },
+      {
+        "text": "Wait.",
+        "start": 0.6875,
+        "end": 1.125
+      },
+      {
+        "text": "B:",
+        "start": 1.125,
+        "end": 1.5625
+      },
+      {
+        "text": "Why?",
+        "start": 1.5625,
+        "end": 2
+      }
+    ],
+    "warnings": [
+      "1 overlapping caption will be shortened or combined so only one caption appears at a time."
+    ]
+  },
+  "end-of-clip": {
+    "input": "1\n00:00:03,000 --> 00:00:05,000\nStay here.\n\n2\n00:00:04,000 --> 00:00:06,000\nNext stop.",
+    "cues": [
+      {
+        "startMs": 3000,
+        "endMs": 4000,
+        "text": "Stay here."
+      }
+    ],
+    "words": [
+      {
+        "text": "Stay",
+        "start": 3,
+        "end": 3.5
+      },
+      {
+        "text": "here.",
+        "start": 3.5,
+        "end": 4
+      }
+    ],
+    "warnings": [
+      "1 caption ends after the video and will be shortened to fit.",
+      "1 caption starts after the video ends and won’t be imported."
+    ]
+  },
+  "markup": {
+    "input": "1\n00:00:00,000 --> 00:00:02,000\n<i>Tea</i> &amp; toast\nfor two.",
+    "cues": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "text": "Tea & toast for two."
+      }
+    ],
+    "words": [
+      {
+        "text": "Tea",
+        "start": 0,
+        "end": 0.4
+      },
+      {
+        "text": "&",
+        "start": 0.4,
+        "end": 0.8
+      },
+      {
+        "text": "toast",
+        "start": 0.8,
+        "end": 1.2
+      },
+      {
+        "text": "for",
+        "start": 1.2,
+        "end": 1.6
+      },
+      {
+        "text": "two.",
+        "start": 1.6,
+        "end": 2
+      }
+    ],
+    "warnings": []
+  },
+  "out-of-order": {
+    "input": "1\n00:00:02,000 --> 00:00:03,500\nSecond.\n\n2\n00:00:00,000 --> 00:00:01,000\nFirst.",
+    "cues": [
+      {
+        "startMs": 0,
+        "endMs": 1000,
+        "text": "First."
+      },
+      {
+        "startMs": 2000,
+        "endMs": 3500,
+        "text": "Second."
+      }
+    ],
+    "words": [
+      {
+        "text": "First.",
+        "start": 0,
+        "end": 1
+      },
+      {
+        "text": "Second.",
+        "start": 2,
+        "end": 3.5
+      }
+    ],
+    "warnings": [
+      "Captions will be put in time order."
+    ]
+  },
+  "unicode": {
+    "input": "1\n00:00:00,000 --> 00:00:02,000\n東京駅に着きました。",
+    "cues": [
+      {
+        "startMs": 0,
+        "endMs": 2000,
+        "text": "東京駅に着きました。"
+      }
+    ],
+    "words": [
+      {
+        "text": "東京駅に着きました。",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "warnings": []
+  },
+  "accent": {
+    "input": "1\n00:00:00,125 --> 00:00:03,875\nCafé déjà vu.",
+    "cues": [
+      {
+        "startMs": 125,
+        "endMs": 3875,
+        "text": "Café déjà vu."
+      }
+    ],
+    "words": [
+      {
+        "text": "Café",
+        "start": 0.125,
+        "end": 1.375
+      },
+      {
+        "text": "déjà",
+        "start": 1.375,
+        "end": 2.625
+      },
+      {
+        "text": "vu.",
+        "start": 2.625,
+        "end": 3.875
+      }
+    ],
+    "warnings": []
+  }
+}

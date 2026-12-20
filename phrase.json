@@ -1,0 +1,18 @@
+[
+  {
+    "startMs": 400,
+    "endMs": 2900,
+    "words": [
+      {
+        "text": "Keep",
+        "start": 0.4,
+        "end": 0.75
+      },
+      {
+        "text": "left.",
+        "start": 1.9,
+        "end": 2.9
+      }
+    ]
+  }
+]
