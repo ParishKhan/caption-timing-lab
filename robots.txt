@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parishkhan.github.io/caption-timing-lab/sitemap.xml

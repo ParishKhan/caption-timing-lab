@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What happens when two subtitle cues overlap? | Caption Timing Lab</title><meta name="description" content="Karaoke Captions shortens the earlier cue when a later cue begins inside it. When both cues start together, it combines their text. These cases need different editing decisions."><link rel="canonical" href="https://parishkhan.github.io/caption-timing-lab/overlap.html"><link rel="stylesheet" href="lab.css"></head>
+<body><main><header><a href="./">CAPTION TIMING LAB</a> / 02</header>
+<h1>What happens when two subtitle cues overlap?</h1><p class="lead">Karaoke Captions shortens the earlier cue when a later cue begins inside it. When both cues start together, it combines their text. These cases need different editing decisions.</p>
+<p class="credit">By Parish Khan, maker of <a href="https://karaokecaptions.com/video-to-srt/">Karaoke Captions</a> · December 20, 2026</p>
+<h2>Keep the interruption audible</h2><p>Imagine an interviewer saying “Wait” as a guest asks “Why?” In a single caption lane, replacing one speaker with the other can erase the interruption. If their lines start together, retain both names when you edit the combined line. If their positions matter, use a player or authoring tool that supports simultaneous cues.</p><p>In the first test below, the second line took over at 2,000 ms. The first line lost 500 ms of reading time. In the second test, two cues became one and the longer end time survived. The warning alone does not tell you whether the dialogue still makes sense. Read the result against the audio.</p><section><h2>Try another interruption</h2><label>Second line starts at <output id="value"></output><input id="start" type="range" min="500" max="3000" value="2000" step="50"></label><output id="out"></output>First line originally spans 500–2500 ms. The second ends at 3500 ms.</section><h2>Test file &nbsp;·&nbsp; <a href="overlap.srt" download>overlap.srt</a></h2><pre>1
+00:00:00,500 --&gt; 00:00:02,500
+Red line.
+
+2
+00:00:02,000 --&gt; 00:00:03,500
+Blue line.</pre><table><caption>Observed result on a four-second timeline</caption><tr><th>Time in ms</th><th>Imported text</th></tr><tr><td>500–2000</td><td>Red line.</td></tr><tr><td>2000–3500</td><td>Blue line.</td></tr></table><blockquote>1 overlapping caption will be shortened or combined so only one caption appears at a time.</blockquote><h2>Test file &nbsp;·&nbsp; <a href="same-start.srt" download>same-start.srt</a></h2><pre>1
+00:00:00,250 --&gt; 00:00:01,500
+A: Wait.
+
+2
+00:00:00,250 --&gt; 00:00:02,000
+B: Why?</pre><table><caption>Observed result on a four-second timeline</caption><tr><th>Time in ms</th><th>Imported text</th></tr><tr><td>250–2000</td><td>A: Wait. B: Why?</td></tr></table><blockquote>1 overlapping caption will be shortened or combined so only one caption appears at a time.</blockquote>
+<footer><strong>Evidence and limits</strong><p>First-party file tests using synthetic text and Karaoke Captions subtitle routines under Node.js 24.18.0. These examples measure file handling. They do not measure speech recognition or certify accessibility.</p>
+<a href="results.json">Machine-readable results</a> · <a href="https://github.com/ParishKhan/caption-timing-lab">Download the test set</a> · <a href="./">All examples</a></footer></main>
+<script>const el=id=>document.getElementById(id);function run(){const n=+el('start').value;el('value').textContent=n+' ms';el('out').textContent=n===500?'Same start. One combined line until 3500 ms.':n>=2500?'No overlap. Both cues keep their times.':'First line loses '+(2500-n)+' ms and ends at '+n+' ms.'}el('start').oninput=run;run()</script></body></html>
